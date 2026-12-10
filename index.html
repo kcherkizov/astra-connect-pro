@@ -11,10 +11,11 @@
 <link rel="stylesheet" href="./style.css">
 <title>Astra Connect PRO</title>
 <script type="module" src="./app.mjs"></script>
+<script type="module" src="./music.mjs"></script>
 </head>
 <body>
 <header><div><h1>ASTRA CONNECT <span>PRO</span></h1><p>Opel Astra J Sports Tourer · 2014 · 1.4 Turbo AT</p></div><button id="theme" type="button" aria-pressed="false">Ночь</button></header>
-<nav aria-label="Разделы"><a href="#drive">Поездка</a><a href="#park">Парковка</a><a href="#log">Журнал</a><a href="#garage">Гараж</a></nav>
+<nav aria-label="Разделы"><a href="#drive">Поездка</a><a href="#music">Музыка</a><a href="#park">Парковка</a><a href="#log">Журнал</a><a href="#garage">Гараж</a></nav>
 <main>
 <section id="drive">
 <h2>Поездка</h2>
@@ -23,6 +24,29 @@
 <p id="gps" role="status">GPS выключен. Начните поездку для измерения скорости.</p>
 <div class="actions"><button id="start" class="primary">Начать поездку</button><button id="stop" disabled>Завершить</button></div>
 <div class="actions"><a class="button" href="yandexnavi://">Яндекс Навигатор</a><a class="button subtle" href="https://yandex.ru/maps/">Яндекс Карты ↗</a></div>
+<section class="music-panel" id="music" aria-labelledby="music-title">
+<h2 id="music-title">Музыка</h2>
+<p class="music-help">Виджет Яндекс Музыки для выбранного трека, альбома или плейлиста.</p>
+<div class="actions">
+<a class="button" href="https://music.yandex.ru/">Яндекс Музыка · Моя волна ↗</a>
+<a id="music-open-saved" class="button" hidden>Открыть сохранённое ↗</a>
+<button id="music-show" type="button" hidden>Открыть виджет</button>
+</div>
+<details id="music-settings">
+<summary>Добавить или сменить ссылку</summary>
+<form id="music-form">
+<label>Ссылка из Яндекс Музыки<input id="music-url" type="url" inputmode="url" autocomplete="off" placeholder="https://music.yandex.ru/…" required></label>
+<button type="submit">Сохранить</button>
+</form>
+<p class="music-help">В Яндекс Музыке нажмите «Поделиться» и скопируйте ссылку. Для встраивания также подходит адрес из кода вставки. Некоторые плейлисты доступны только по переходу в Яндекс Музыку.</p>
+</details>
+<p id="music-status" class="music-help" role="status"></p>
+<div id="music-widget"></div>
+<details>
+<summary>Фоновый звук и Bluetooth</summary>
+<p class="music-help">Для «Моей волны» и прослушивания при заблокированном экране запустите музыку в приложении Яндекс Музыки. На CD 400 Plus выберите Bluetooth Audio, а на iPhone — магнитолу как аудиовыход. Управляйте треками в Яндекс Музыке или через системный плеер iPhone. Astra не получает текущий трек из другого приложения. При переключении в Яндекс Музыку GPS Astra приостанавливается до возврата.</p>
+</details>
+</section>
 </section>
 <section id="park"><h2>Парковка</h2><p id="parking">Точка ещё не сохранена.</p><div class="actions"><button id="save-park">Запомнить место</button><a id="route" class="button" hidden>Маршрут в Навигаторе</a><a id="map" class="button subtle" hidden>Точка на карте ↗</a></div></section>
 <section id="log"><h2>История поездок</h2><p id="trip-total"></p><ul id="trips"></ul></section>
