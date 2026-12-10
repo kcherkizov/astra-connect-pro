@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141215">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Astra Connect PRO</title>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div><h1>ASTRA CONNECT <span>PRO</span></h1><p>Opel Astra J Sports Tourer · 2014 · 1.4 Turbo AT</p></div><button id="theme" type="button" aria-pressed="false">Ночь</button></header>
+<nav aria-label="Разделы"><a href="#drive">Поездка</a><a href="#park">Парковка</a><a href="#log">Журнал</a><a href="#garage">Гараж</a></nav>
+<main>
+<section id="drive">
+<h2>Поездка</h2>
+<div class="dial"><output id="speed" aria-label="Скорость">—</output><span>км/ч · GPS</span></div>
+<div class="metrics"><div><strong id="distance">0,00 км</strong><small>Дистанция</small></div><div><strong id="elapsed">00:00</strong><small>Время записи</small></div><div><strong id="peak">—</strong><small>Макс., км/ч</small></div></div>
+<p id="gps" role="status">GPS выключен. Начните поездку для измерения скорости.</p>
+<div class="actions"><button id="start" class="primary">Начать поездку</button><button id="stop" disabled>Завершить</button></div>
+<div class="actions"><a class="button" href="yandexnavi://">Яндекс Навигатор</a><a class="button subtle" href="https://yandex.ru/maps/">Яндекс Карты ↗</a></div>
+</section>
+<section id="park"><h2>Парковка</h2><p id="parking">Точка ещё не сохранена.</p><div class="actions"><button id="save-park">Запомнить место</button><a id="route" class="button" hidden>Маршрут в Навигаторе</a><a id="map" class="button subtle" hidden>Точка на карте ↗</a></div></section>
+<section id="log"><h2>История поездок</h2><p id="trip-total"></p><ul id="trips"></ul></section>
+<section id="garage"><h2>Гараж</h2>
+<details open><summary>Заправки</summary><p id="fuel-total"></p>
+<form id="fuel"><label>Дата<input name="date" type="date" required></label><label>Одометр, км<input name="odo" type="number" inputmode="numeric" min="0" required></label><label>Литры<input name="liters" type="number" inputmode="decimal" min="0.01" step="0.01" required></label><label>Сумма, ₽<input name="cost" type="number" inputmode="decimal" min="0" step="0.01" required></label><label class="check"><input name="full" type="checkbox"> До полного бака</label><button>Добавить заправку</button></form><ul id="fills"></ul></details>
+<details open><summary>ТО и замена масла</summary>
+<form id="service"><label>Работа<input name="job" maxlength="100" placeholder="Например, замена масла" required></label><label>Дата<input name="date" type="date" required></label><label>Одометр, км<input name="odo" type="number" inputmode="numeric" min="0" required></label><label>Затраты, ₽<input name="cost" type="number" inputmode="decimal" min="0" step="0.01"></label><label>Следующее ТО, дата<input name="dueDate" type="date"></label><label>Следующее ТО, км<input name="dueOdo" type="number" inputmode="numeric" min="0"></label><button>Добавить работу</button></form><ul id="services"></ul></details></section>
+<section><h2>Настройки</h2><label class="check"><input id="voice" type="checkbox"> Голосовые подсказки</label><button id="voice-test" type="button">Проверить звук</button>
+<p>Подсказки о старте и завершении поездки и парковке. Аудиовыход выбирает iPhone.</p>
+<button id="backup" type="button">Скачать журнал JSON</button>
+<p id="notice" role="status"></p></section>
+<section><h2>Установка и ограничения iOS</h2>
+<p>В Safari откройте «Поделиться» → «На экран “Домой”». Если есть переключатель «Открыть как веб-приложение», включите его.</p>
+<p>В «Командах» создайте автоматизацию Bluetooth для CD 400 Plus. Выберите запуск сразу, если доступен, и добавьте действие «Открыть URL» с адресом этого сайта. URL может открыться в Safari. Для GPS откройте значок Astra и начните запись вручную.</p>
+<p>GPS работает при открытом приложении и включённом экране. Блокировка, переход в Навигатор или Safari приостанавливают запись. Скорость приблизительная. У PWA нет доступа к CD 400 Plus, метаданным музыки, CAN и событиям Bluetooth.</p>
+<p>Журнал хранится в этом экземпляре приложения. Хранилище Safari и ярлыка может отличаться. После очистки данных браузера журнал может исчезнуть.</p></section>
+</main><footer>ASTRA CONNECT PRO</footer>
+</body></html>
